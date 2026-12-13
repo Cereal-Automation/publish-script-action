@@ -1,0 +1,25 @@
+{
+  "name": "publish-script-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Upload a Cereal Script jar from CI as a draft release, and optionally release it to production.",
+  "type": "module",
+  "scripts": {
+    "build": "ncc build src/index.ts -o dist --license licenses.txt",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "all": "npm run typecheck && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@vercel/ncc": "^0.38.4",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

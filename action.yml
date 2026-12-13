@@ -1,0 +1,47 @@
+name: Publish Cereal Script
+description: Upload a built Cereal Script jar as a draft release on the Cereal marketplace, and optionally release it to production.
+author: Cereal Automation
+branding:
+  icon: upload-cloud
+  color: orange
+
+inputs:
+  token:
+    description: A Deploy token from the developer dashboard (Deploy tokens page). Store it as a secret.
+    required: true
+  jar:
+    description: Path to the built script jar. Its manifest.json package_name picks the script.
+    required: true
+  version-name:
+    description: The version name users see, e.g. 1.4.0 or the tag that triggered the workflow.
+    required: true
+  release-notes:
+    description: Release notes (max 1000 characters). Leave out to keep the draft's current notes.
+    required: false
+  release-notes-file:
+    description: Path to a file with the release notes. Use this or release-notes, not both.
+    required: false
+  release-to-production:
+    description: Also release the upload to production. Needs a token that may do so, and a script that is already live.
+    required: false
+    default: 'false'
+  api-url:
+    description: Base URL of the Cereal marketplace.
+    required: false
+    default: https://marketplace.cereal-automation.com
+
+outputs:
+  release-id:
+    description: Id of the uploaded release.
+  script-id:
+    description: Script ID of the script the release belongs to.
+  version-code:
+    description: Version code from the jar's manifest.
+  in-production:
+    description: Whether the release is now in production ("true" or "false").
+  dashboard-url:
+    description: Where to see the release in the developer dashboard.
+
+runs:
+  using: node24
+  main: dist/index.js
